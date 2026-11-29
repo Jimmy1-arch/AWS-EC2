@@ -1,1 +1,233 @@
-This is a text file .
+# AWS EC2 – Website Hosting: Complete Guide
+
+## 1. What is AWS EC2?
+
+EC2 stands for Elastic Compute Cloud. It is an AWS service that allows developers to create and use virtual servers in the cloud.
+
+Instead of purchasing a physical server, we rent a virtual machine from AWS and use it to host websites, backend applications, APIs and databases.
+
+For example, when developing a website locally, we access it using:
+
+http://localhost:3000
+
+However, other people cannot access localhost on our computer. To make the website publicly accessible, we deploy it to a cloud server such as AWS EC2.
+
+## 2. Why Do We Use EC2?
+
+- Host websites and web applications.
+- Run backend applications and APIs.
+- Deploy React, Next.js, Node.js, Python and Java applications.
+- Configure and manage our own server environment.
+- Increase server resources when required.
+- Make applications accessible worldwide.
+- Integrate with other AWS services.
+
+EC2 provides developers with greater control over the operating system, software, networking and deployment environment.
+
+## 3. Architecture of EC2 Website Hosting
+
+USER → WEB BROWSER → INTERNET → PUBLIC IP → SECURITY GROUP → EC2 INSTANCE → UBUNTU → NGINX → WEBSITE
+
+Components:
+
+- EC2: Virtual server running our application.
+- Ubuntu: Operating system installed on the server.
+- Public IP: Address through which users access the server.
+- Security Group: Firewall controlling incoming and outgoing connections.
+- Nginx: Web server that delivers website content.
+- Website: Our actual application.
+
+## 4. Step-by-Step Website Deployment on AWS EC2
+
+### Step 1: Create an AWS Account
+
+1. Visit https://aws.amazon.com/
+2. Create an AWS account.
+3. Log in to AWS Management Console.
+4. Search for EC2.
+
+### Step 2: Launch an EC2 Instance
+
+Navigate to:
+
+AWS Console → EC2 → Instances → Launch Instance.
+
+Configure the following:
+
+- Instance Name: My-Web-Server
+- Operating System: Ubuntu Server 24.04 LTS
+- Architecture: 64-bit x86
+- Instance Type: Small instance eligible for your account's free offer.
+- Storage: 8–20 GB.
+- Key Pair: Create a new key pair.
+
+Download the .pem private key file. It is required to securely connect to the server.
+
+Never share this private key or upload it to GitHub.
+
+### Step 3: Configure Security Groups
+
+A Security Group works like a firewall. It controls which connections can access our EC2 instance.
+
+Configure these inbound rules:
+
+- SSH – Port 22 – My IP.
+- HTTP – Port 80 – Anywhere IPv4.
+- HTTPS – Port 443 – Anywhere IPv4.
+
+These rules allow us to connect to the server and make our website accessible through the internet.
+
+### Step 4: Connect to EC2 Using SSH
+
+After launching the instance:
+
+1. Select the EC2 instance.
+2. Click Connect.
+3. Use EC2 Instance Connect or SSH.
+
+Using Windows Terminal:
+
+ssh -i "my-website-key.pem" ubuntu@YOUR_PUBLIC_IP
+
+Replace YOUR_PUBLIC_IP with the actual public IPv4 address of your EC2 instance.
+
+After successful authentication, we enter the Ubuntu server terminal.
+
+### Step 5: Update Ubuntu
+
+Run:
+
+sudo apt update
+
+This updates the available package information.
+
+### Step 6: Install Nginx
+
+Nginx is a web server responsible for delivering website files to users.
+
+Install it using:
+
+sudo apt install nginx -y
+
+Start Nginx:
+
+sudo systemctl start nginx
+
+Enable it to start automatically:
+
+sudo systemctl enable nginx
+
+Check its status:
+
+sudo systemctl status nginx
+
+If it displays active (running), Nginx is running successfully.
+
+### Step 7: Deploy the Website
+
+For a basic HTML website, create an index.html file:
+
+sudo nano /var/www/html/index.html
+
+Add the following HTML:
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My AWS Website</title>
+</head>
+<body>
+    <h1>Welcome to My Website</h1>
+    <p>This website is hosted on AWS EC2.</p>
+</body>
+</html>
+
+Save the file using Ctrl + O, Enter and Ctrl + X.
+
+The default Nginx website directory is:
+
+/var/www/html/
+
+### Step 8: Access the Website
+
+1. Return to AWS EC2 Console.
+2. Select your running instance.
+3. Copy its Public IPv4 address.
+4. Open your browser.
+5. Enter:
+
+http://YOUR_PUBLIC_IP
+
+Your website should now be accessible through the internet.
+
+## 5. How to Deploy a React or Node.js Application?
+
+For a React application:
+
+1. Upload or clone the project from GitHub.
+2. Install Node.js and npm.
+3. Run npm install.
+4. Run npm run build.
+5. Upload the generated production build files to the Nginx directory.
+6. Configure Nginx to serve the frontend.
+
+For a Node.js backend:
+
+1. Clone the GitHub repository.
+2. Navigate to the project directory.
+3. Install dependencies using npm install.
+4. Start the backend using npm start.
+5. Use PM2 to keep the application running.
+
+Install PM2:
+
+npm install -g pm2
+
+Start the backend:
+
+pm2 start server.js
+
+Save the process:
+
+pm2 save
+
+Nginx can be configured as a reverse proxy to forward API requests to the Node.js backend.
+
+## 6. Connecting a Domain Name
+
+Initially, users access the website through the public IP address.
+
+For example:
+
+http://13.234.XX.XX
+
+For a professional website, we use a domain name such as:
+
+www.company.com
+
+Process:
+
+1. Purchase a domain name.
+2. Allocate an Elastic IP to the EC2 instance if a persistent public IPv4 address is required.
+3. Configure DNS records using an A record.
+4. Point the domain to the Elastic IP.
+5. Configure Nginx with the domain name.
+6. Configure HTTPS using an SSL certificate.
+
+Now users can access the application through the domain name.
+
+## 7. What is Docker and How Does It Work with EC2?
+
+EC2 is a virtual machine, whereas Docker is a containerization platform.
+
+Docker allows developers to package applications along with their dependencies into containers.
+
+For example, an application may require:
+
+- Node.js
+- Python
+- MySQL
+- Redis
+- Other dependencies.
+
+Instead of manually configuring everything separately, Docker packages the application and its required environment into containers
